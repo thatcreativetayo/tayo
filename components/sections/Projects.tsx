@@ -21,7 +21,7 @@ export default function Projects() {
       : projectsData.projects.filter((p) => WEB_IDS.includes(p.id));
 
   return (
-    <div id="projects" className="flex lowercase flex-col p-4 md:p-9 relative min-h-screen max-w-220 w-full">
+    <div id="projects" className="flex lowercase flex-col p-4 md:p-9 relative min-h-screen max-w-220 w-full scroll-mt-20">
       <motion.h2
         className="text-2xl md:text-3xl w-full max-w-4xl text-base"
         initial={reduceMotion ? false : { opacity: 0, y: 24 }}
@@ -45,7 +45,7 @@ export default function Projects() {
             <motion.button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={`py-2.5 px-5 min-h-10 text-xs md:text-sm rounded-full font-semibold transition-all duration-300 ${
+              className={`py-2.5 px-3.5 sm:px-5 min-h-10 text-xs md:text-sm rounded-full font-semibold transition-all duration-300 ${
                 activeCategory === cat
                   ? "bg-base text-white"
                   : "text-base/50 hover:text-base"

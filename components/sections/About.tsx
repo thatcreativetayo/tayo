@@ -92,7 +92,7 @@ const OffScreen = () => {
         <h1 className="serif text-2xl sm:text-3xl font-bold text-base mb-8 ml-0 sm:ml-8 text-left">
           off screen.
         </h1>
-        <div className="flex w-full items-center justify-start md:justify-center overflow-x-auto md:overflow-visible pb-4 md:pb-0">
+        <div className="-mt-3 flex w-full items-center justify-start overflow-x-auto px-6 pt-3 pb-4 md:mt-0 md:justify-center md:overflow-visible md:px-0 md:pt-0 md:pb-0">
           {photos.map((photo, i) => {
             const isHovered = hovered === i;
             const anyHovered = hovered !== null;

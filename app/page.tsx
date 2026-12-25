@@ -8,6 +8,7 @@ import Spacer from "@/components/Spacer";
 import About from "@/components/sections/About";
 import Projects from "@/components/sections/Projects";
 import Testimonials from "@/components/sections/Testimonials";
+import PageGuides from "@/components/PageGuides";
 
 export const metadata: Metadata = {
   title: "tayo.",
@@ -25,8 +26,7 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <div className="flex scroll-smooth relative flex-col h-full items-center">
-            <div className="hidden lg:block h-full min-h-screen z-20 absolute left-100 border text-black/10 border-long-dashed"></div>
-      <div className="hidden lg:block h-full min-h-screen z-20 absolute right-100 border text-black/10 border-long-dashed"></div>
+      <PageGuides />
       <Navbar />
       <Hero />
       <Spacer />
