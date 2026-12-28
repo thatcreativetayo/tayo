@@ -63,7 +63,7 @@ export default function Contact() {
   return (
     <footer
       id="contact"
-      className="relative isolate mx-auto flex min-h-[600px] w-full max-w-220 flex-col overflow-hidden bg-[#0d0e0e] text-white"
+      className="relative isolate mx-auto flex min-h-[600px] w-full max-w-220 flex-1 flex-col overflow-hidden bg-[#0d0e0e] text-white"
       aria-label="Contact and footer"
     >
       <div

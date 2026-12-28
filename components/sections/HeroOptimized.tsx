@@ -1,14 +1,36 @@
 'use client';
 
 import Image from "next/image";
+import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { ArrowRight01FreeIcons } from "@hugeicons/core-free-icons";
 import { TiltedGridHero } from "@/components/ui/tilted-grid-hero";
+import { ImageLightbox } from "@/components/ui/image-lightbox";
 
 const designs = [
+  "/designs/1.webp",
+  "/designs/2.webp",
+  "/designs/3.webp",
+  "/designs/4.webp",
+  "/designs/5.webp",
+  "/designs/6.webp",
   "/designs/7.webp",
+  "/designs/8.webp",
+  "/designs/9.webp",
+  "/designs/10.webp",
+  "/designs/11.webp",
+  "/designs/12.webp",
   "/designs/13.webp",
   "/designs/14.webp",
   "/designs/15.webp",
+  "/designs/16.webp",
+  "/designs/17.webp",
+  "/designs/18.webp",
+  "/designs/19.webp",
+  "/designs/20.webp",
+  "/designs/21.webp",
+  "/designs/22.webp",
   "/gallery/jordan.webp",
   "/gallery/nike.webp",
   "/gallery/bread.webp",
@@ -30,10 +52,11 @@ const heroTextVariants = {
 
 export default function Hero() {
   const reduceMotion = useReducedMotion();
+  const [activeDesign, setActiveDesign] = useState<number | null>(null);
 
   return (
     <section className="w-full max-w-220 overflow-hidden">
-      <div className="mx-auto flex flex-col px-4 pt-16 sm:px-10 sm:pt-20">
+      <div className="mx-auto flex flex-col px-4 pt-20 sm:px-10">
         <Image
           src="/heroimg.png"
           alt="Illustrated landscape with a tree, flowers, green hills, and blue sky"
@@ -120,7 +143,34 @@ export default function Hero() {
 
       <TiltedGridHero
         images={carouselImages}
-        className="h-[300px] w-full sm:h-[360px] md:h-[420px]"
+        paused={activeDesign !== null}
+        onImageSelect={(_, index) => setActiveDesign(index)}
+        tileHeight={44}
+        axis={50}
+        className="h-[180px] w-full sm:h-[215px] md:h-[250px]"
+      />
+
+      <div className="flex justify-center">
+        <button
+          type="button"
+          onClick={() => setActiveDesign(0)}
+          className="group inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-[13px] font-medium text-black/60 transition-colors duration-300 hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black motion-reduce:transition-none"
+        >
+          view all {carouselImages.length} designs
+          <HugeiconsIcon
+            icon={ArrowRight01FreeIcons}
+            size={15}
+            strokeWidth={1.8}
+            className="transition-transform duration-300 ease-out group-hover:translate-x-0.5 motion-reduce:transform-none motion-reduce:transition-none"
+          />
+        </button>
+      </div>
+
+      <ImageLightbox
+        images={carouselImages}
+        index={activeDesign}
+        onClose={() => setActiveDesign(null)}
+        onIndexChange={setActiveDesign}
       />
     </section>
   );

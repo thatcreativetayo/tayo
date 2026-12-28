@@ -9,6 +9,7 @@ import { Heart, Comment, Search01FreeIcons, Loading03Icon, PencilEdit02FreeIcons
 import Navbar from "@/components/Navbar";
 import { getAllBlogs } from "@/lib/api";
 import Contact from "@/components/sections/Contact";
+import PageGuides from "@/components/PageGuides";
 
 interface BlogPost {
   _id: string;
@@ -74,8 +75,7 @@ export default function BlogPage() {
 
   return (
     <div className="min-h-screen flex scroll-smooth relative flex-col h-full items-center  bg-[#fbfbfb]">
-       <div className="hidden lg:block h-full min-h-screen z-20 absolute left-100 border text-black/10 border-long-dashed"></div>
-      <div className="hidden lg:block h-full min-h-screen z-20 absolute right-100 border text-black/10 border-long-dashed"></div>
+      <PageGuides />
       {/* Header */}
       <Navbar />
 

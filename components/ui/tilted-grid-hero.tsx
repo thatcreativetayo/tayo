@@ -76,6 +76,10 @@ export type TiltedGridHeroProps = {
   axis?: number;
   curve?: number;
   fade?: number;
+  /** Freezes the orbit, for example while a preview overlay is open. */
+  paused?: boolean;
+  /** Turns each visible tile into a button and hands back its current image. */
+  onImageSelect?: (image: TiltedGridImage, index: number) => void;
   children?: React.ReactNode;
   className?: string;
 };
@@ -89,6 +93,8 @@ export function TiltedGridHero({
   axis = 56,
   curve = 80,
   fade = 12,
+  paused = false,
+  onImageSelect,
   children,
   className,
   ...props
@@ -103,6 +109,11 @@ export function TiltedGridHero({
     null,
   );
   const [shown, setShown] = React.useState<Record<number, number>>({});
+  const [hoverPaused, setHoverPaused] = React.useState(false);
+  const [focusPaused, setFocusPaused] = React.useState(false);
+
+  const interactive = Boolean(onImageSelect) && images.length > 0;
+  const orbitPaused = paused || hoverPaused || focusPaused;
 
   React.useEffect(() => {
     const el = ref.current;
@@ -156,14 +167,33 @@ export function TiltedGridHero({
   return (
     <div
       ref={ref}
+      role={interactive ? "region" : undefined}
+      aria-label={interactive ? "Design gallery" : undefined}
       className={cn("relative overflow-hidden", className)}
+      onPointerEnter={(event) => {
+        if (event.pointerType !== "touch") setHoverPaused(true);
+      }}
+      onPointerLeave={() => setHoverPaused(false)}
+      onFocusCapture={(event) => {
+        if (
+          event.target instanceof Element &&
+          event.target.matches(":focus-visible")
+        ) {
+          setFocusPaused(true);
+        }
+      }}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+          setFocusPaused(false);
+        }
+      }}
       {...props}
       style={{ containerType: "size", ...props.style }}
     >
       <style>{css}</style>
 
       <div
-        aria-hidden
+        aria-hidden={interactive ? undefined : true}
         className="pointer-events-none absolute inset-0 transition-opacity duration-500"
         style={{
           opacity: layout ? 1 : 0,
@@ -175,18 +205,46 @@ export function TiltedGridHero({
       >
         {Array.from({ length: columns }, (_, t) => {
           const first = columns - 1 - t;
-          const img = images[(shown[t] ?? first) % Math.max(images.length, 1)];
+          const currentIndex =
+            (shown[t] ?? first) % Math.max(images.length, 1);
+          const img = images[currentIndex];
+          const canOpen = interactive && Boolean(img);
           return (
-            <div
+            <button
               key={t}
-              className={cn(tile, "absolute")}
+              type="button"
+              disabled={!canOpen}
+              tabIndex={canOpen ? -1 : undefined}
+              aria-haspopup={canOpen ? "dialog" : undefined}
+              aria-label={
+                canOpen && img
+                  ? `View ${img.alt ?? `design ${currentIndex + 1}`} full size`
+                  : undefined
+              }
+              onClick={
+                canOpen && img
+                  ? () => onImageSelect?.(img, currentIndex)
+                  : undefined
+              }
+              className={cn(
+                tile,
+                "absolute border-0 bg-transparent p-0 text-left",
+                canOpen
+                  ? "pointer-events-auto cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#151515]"
+                  : "pointer-events-none",
+              )}
               style={{
                 left: `calc(50% - ${u(aspectRatio / 2)})`,
                 top: `calc(${axis}% - ${u(0.5)})`,
                 width: u(aspectRatio),
                 height: u(1),
                 transformStyle: "preserve-3d",
-                animation: `${orbit} ${duration}s linear ${-t * speed}s infinite`,
+                animationName: orbit,
+                animationDuration: `${duration}s`,
+                animationTimingFunction: "linear",
+                animationDelay: `${-t * speed}s`,
+                animationIterationCount: "infinite",
+                animationPlayState: orbitPaused ? "paused" : undefined,
               }}
               onAnimationIteration={(event) => {
                 const lap = Math.round(event.elapsedTime / duration);
@@ -217,7 +275,7 @@ export function TiltedGridHero({
                   {img ? (
                     <img
                       src={img.src}
-                      alt={k === 0 ? (img.alt ?? "") : ""}
+                      alt=""
                       draggable={false}
                       className="absolute top-0 max-w-none object-cover"
                       style={{
@@ -229,7 +287,7 @@ export function TiltedGridHero({
                   ) : null}
                 </div>
               ))}
-            </div>
+            </button>
           );
         })}
       </div>

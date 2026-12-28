@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import projectsData from '@/data/projects.json';
 import Navbar from '@/components/Navbar';
+import PageGuides from '@/components/PageGuides';
 
 export default function ProjectCaseStudy() {
   const params = useParams();
@@ -17,8 +18,7 @@ export default function ProjectCaseStudy() {
   if (!project) {
     return (
        <div className="flex bg-light scroll-smooth relative flex-col h-full items-center ">
-            <div className="hidden lg:block h-full min-h-screen z-20 absolute left-40 border text-black/10 border-long-dashed"></div>
-      <div className="hidden lg:block h-full min-h-screen z-20 absolute right-40 border text-black/10 border-long-dashed"></div>
+        <PageGuides />
         <div className="text-center">
           <h1 className="text-4xl font-bold text-base mb-4">Project Not Found</h1>
           <Link href="/#projects" className="text-base/60 hover:text-base underline">
@@ -31,8 +31,7 @@ export default function ProjectCaseStudy() {
 
   return (
      <div className="flex scroll-smooth relative bg-light flex-col h-full items-center ">
-            <div className="hidden lg:block h-full min-h-screen z-20 absolute left-40 border text-black/10 border-long-dashed"></div>
-      <div className="hidden lg:block h-full min-h-screen z-20 absolute right-40 border text-black/10 border-long-dashed"></div>
+      <PageGuides />
       <Navbar />
       
       <div className="max-w-4xl mx-auto px-4 md:px-6 py-12 pt-32">
